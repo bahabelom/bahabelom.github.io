@@ -7,12 +7,14 @@ export function TimelineItem({ role, current = false }: { role: Role; current?: 
       {/* Rail + node (mobile: left edge; desktop: between date and content) */}
       <span
         aria-hidden="true"
-        className="absolute top-2 bottom-0 left-[5px] w-px bg-border md:left-[calc(13rem+1.25rem-0.5px)]"
+        className={`absolute top-2 bottom-0 left-[5px] w-px md:left-[calc(13rem+1.25rem-0.5px)] ${
+          current ? "bg-linear-to-b from-accent via-accent-2 to-border" : "bg-border"
+        }`}
       />
       <span
         aria-hidden="true"
         className={`absolute top-1.5 left-0 size-[11px] rounded-full border-2 md:left-[calc(13rem+1.25rem-5.5px)] ${
-          current ? "border-accent bg-accent" : "border-border-strong bg-paper"
+          current ? "border-accent bg-accent ring-4 ring-accent-soft" : "border-border-strong bg-paper"
         }`}
       />
 

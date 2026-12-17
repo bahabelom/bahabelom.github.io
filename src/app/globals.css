@@ -11,41 +11,51 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------- Raw palette: semantic values for each theme ---------- */
+/* Light theme (opt-in via the toggle; also used by the printable resume via .theme-light) */
 :root,
 .theme-light {
-  --c-ink: #0b1220; /* primary text          17.5:1 on paper */
-  --c-slate: #475569; /* secondary text         7.1:1 on paper */
-  --c-paper: #f8f7f4; /* page background */
+  --c-ink: #0f172a; /* primary text        16.8:1 on paper */
+  --c-slate: #475569; /* secondary text       7.1:1 on paper */
+  --c-paper: #f7f8fb; /* page background (cool white) */
   --c-surface: #ffffff; /* cards */
-  --c-subtle: #f1f0ec; /* tag fill, hover wash */
-  --c-border: #e5e7eb; /* hairlines, card borders */
-  --c-border-strong: #cbd5e1; /* input/button borders */
-  --c-accent: #0ea5a4; /* brand teal: decoration only (3.0:1 on white) */
-  --c-accent-ink: #0b7a79; /* links, primary button bg (5.2:1 with white) */
-  --c-accent-hover: #096564; /* hover for accent-ink */
-  --c-accent-soft: #e3f4f3; /* tinted wash behind accent elements */
-  --c-on-accent: #ffffff; /* text on accent-ink */
-  --c-warm: #f59e0b; /* rare highlight (status dot) */
-  --c-warm-ink: #b45309; /* warm text 5.0:1 on white */
+  --c-subtle: #eef1f6; /* tag fill, hover wash */
+  --c-border: #e2e8f0; /* hairlines, card borders */
+  --c-border-strong: #cbd5e1;
+  --c-accent: #0f766e; /* teal: links, primary actions (5.5:1 with white) */
+  --c-accent-2: #0369a1; /* sky: gradient middle stop (5.9:1) */
+  --c-accent-3: #4f46e5; /* indigo: gradient end stop (5.9:1 on paper) */
+  --c-accent-ink: #0f766e;
+  --c-accent-hover: #115e59;
+  --c-accent-soft: #e0f2f1;
+  --c-on-accent: #ffffff;
+  --c-glow-1: rgb(45 212 191 / 0.18); /* hero light bloom, teal */
+  --c-glow-2: rgb(99 102 241 / 0.14); /* hero light bloom, indigo */
+  --c-warm: #f59e0b;
+  --c-warm-ink: #b45309;
 
   color-scheme: light;
 }
 
+/* Dark theme (default) */
 .dark {
-  --c-ink: #e6e9ef; /* 15.4:1 on night */
-  --c-slate: #94a3b8; /* 7.3:1 on night */
-  --c-paper: #0b1220;
-  --c-surface: #111a2c;
-  --c-subtle: #16213a;
-  --c-border: #1e293b;
-  --c-border-strong: #334155;
-  --c-accent: #2dd4bf; /* 10.1:1 on night */
+  --c-ink: #eef2f8; /* 17.5:1 on paper */
+  --c-slate: #9aa6ba; /* 8.0:1 on paper, 7.5:1 on surface */
+  --c-paper: #070b14; /* deep night */
+  --c-surface: #0d1424;
+  --c-subtle: #131c30;
+  --c-border: #1c2740;
+  --c-border-strong: #2a3755;
+  --c-accent: #2dd4bf; /* teal 10.6:1 */
+  --c-accent-2: #38bdf8; /* sky 9.2:1 */
+  --c-accent-3: #818cf8; /* indigo 6.6:1 */
   --c-accent-ink: #2dd4bf;
   --c-accent-hover: #5eead4;
-  --c-accent-soft: #0f2a33;
-  --c-on-accent: #0b1220; /* 10.1:1 on accent */
+  --c-accent-soft: #0b2a2e;
+  --c-on-accent: #070b14; /* 10.6:1 on teal */
+  --c-glow-1: rgb(45 212 191 / 0.16);
+  --c-glow-2: rgb(129 140 248 / 0.18);
   --c-warm: #fbbf24;
-  --c-warm-ink: #fcd34d; /* 12:1 on surface */
+  --c-warm-ink: #fcd34d;
 
   color-scheme: dark;
 }
@@ -61,10 +71,14 @@
   --color-border: var(--c-border);
   --color-border-strong: var(--c-border-strong);
   --color-accent: var(--c-accent);
+  --color-accent-2: var(--c-accent-2);
+  --color-accent-3: var(--c-accent-3);
   --color-accent-ink: var(--c-accent-ink);
   --color-accent-hover: var(--c-accent-hover);
   --color-accent-soft: var(--c-accent-soft);
   --color-on-accent: var(--c-on-accent);
+  --color-glow-1: var(--c-glow-1);
+  --color-glow-2: var(--c-glow-2);
   --color-warm: var(--c-warm);
   --color-warm-ink: var(--c-warm-ink);
   --color-transparent: transparent;
@@ -73,7 +87,7 @@
   /* Fonts (loaded and self-hosted by next/font in layout.tsx) */
   --font-*: initial;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
@@ -94,6 +108,8 @@
   --text-step-4--line-height: 1.1;
   --text-step-5: 3.052rem; /* 49px: hero (desktop) */
   --text-step-5--line-height: 1.05;
+  --text-step-6: 3.815rem; /* 61px: hero name (large screens) */
+  --text-step-6--line-height: 1;
 
   /* Print scale (resume.pdf only): point sizes for an A4 page */
   --text-print-sm: 8.5pt;
@@ -120,7 +136,8 @@
   --radius-card: 12px;
   --radius-full: 9999px;
   --shadow-*: initial;
-  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -12px rgb(11 18 32 / 0.12);
+  --shadow-card: 0 1px 2px rgb(2 6 23 / 0.06), 0 12px 32px -16px rgb(2 6 23 / 0.35);
+  --shadow-glow: 0 0 0 1px var(--c-border), 0 20px 60px -20px var(--c-glow-1);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -202,4 +219,74 @@
 @page {
   size: A4;
   margin: 14mm 15mm;
+}
+
+/* ---------- Signature effects (built only from tokens) ---------- */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--c-accent) 0%, var(--c-accent-2) 50%, var(--c-accent-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-brand {
+  background-image: linear-gradient(100deg, var(--c-accent) 0%, var(--c-accent-2) 50%, var(--c-accent-3) 100%);
+}
+
+/* Card whose 1px border lights up with the brand gradient on hover/focus. */
+@utility card-glow {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--c-accent), var(--c-accent-2) 45%, var(--c-accent-3));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+  }
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+  }
+}
+
+/* Two soft colored blooms behind the hero. */
+@utility hero-glow {
+  background:
+    radial-gradient(40rem 28rem at 12% -8%, var(--c-glow-1), transparent 70%),
+    radial-gradient(36rem 26rem at 92% 4%, var(--c-glow-2), transparent 70%);
+}
+
+/* Live-caption waveform in the hero. */
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave-bar {
+    animation: wave 1.4s var(--ease-out) infinite;
+    transform-origin: center;
+  }
+  .caret {
+    animation: caret 1s steps(1) infinite;
+  }
 }

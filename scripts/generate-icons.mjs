@@ -3,8 +3,9 @@
 import sharp from "sharp";
 import { writeFile } from "node:fs/promises";
 
-const ink = "#0b1220";
-const accent = "#0ea5a4";
+// Mirrors the dark theme in src/lib/tokens.ts: brand gradient tile, night-colored bars.
+const night = "#070b14";
+const stops = ["#2dd4bf", "#38bdf8", "#818cf8"];
 const bars = [
   { x: 5.5, h: 8 },
   { x: 10.5, h: 14 },
@@ -14,8 +15,8 @@ const bars = [
 ];
 
 const svg = (radius = 8) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="${radius}" fill="${ink}"/>${bars
-    .map((b) => `<rect x="${b.x - 1.5}" y="${16 - b.h / 2}" width="3" height="${b.h}" rx="1.5" fill="${accent}"/>`)
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${stops[0]}"/><stop offset=".55" stop-color="${stops[1]}"/><stop offset="1" stop-color="${stops[2]}"/></linearGradient></defs><rect width="32" height="32" rx="${radius}" fill="url(#g)"/>${bars
+    .map((b) => `<rect x="${b.x - 1.5}" y="${16 - b.h / 2}" width="3" height="${b.h}" rx="1.5" fill="${night}"/>`)
     .join("")}</svg>`;
 
 await writeFile("src/app/icon.svg", svg());

@@ -10,7 +10,7 @@ export function Card({ as: Tag = "div", interactive = false, className = "", chi
   return (
     <Tag
       className={`rounded-card border border-border bg-surface shadow-card ${
-        interactive ? "transition-colors duration-200 hover:border-border-strong" : ""
+        interactive ? "card-glow transition-transform duration-300 hover:-translate-y-0.5" : ""
       } ${className}`}
       {...props}
     >

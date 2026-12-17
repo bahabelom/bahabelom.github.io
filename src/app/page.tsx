@@ -5,7 +5,6 @@ import { Navbar } from "@/components/Navbar";
 import { RevealObserver } from "@/components/RevealObserver";
 import { About } from "@/sections/About";
 import { Contact } from "@/sections/Contact";
-import { Education } from "@/sections/Education";
 import { Experience } from "@/sections/Experience";
 import { Hero } from "@/sections/Hero";
 import { Research } from "@/sections/Research";
@@ -48,7 +47,6 @@ export default function HomePage() {
         <Work />
         <Research />
         <Skills />
-        <Education />
         <Contact />
       </main>
       <Footer />

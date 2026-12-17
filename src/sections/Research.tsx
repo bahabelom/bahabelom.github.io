@@ -15,7 +15,7 @@ export function Research() {
       />
       <ul className="grid gap-6 md:grid-cols-2 md:gap-8">
         {research.map((item) => (
-          <Card as="li" key={item.title} className="flex flex-col p-6 md:p-8" data-reveal>
+          <Card as="li" key={item.title} interactive className="flex flex-col p-6 md:p-8" data-reveal>
             <div className="flex flex-wrap items-center gap-3">
               <Tag tone="accent">{item.status}</Tag>
               <span className="font-mono text-step--1 text-slate">

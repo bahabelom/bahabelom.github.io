@@ -4,8 +4,8 @@
  * Must stay in sync with the :root / .dark values in src/app/globals.css.
  */
 export const tokens = {
-  light: { ink: "#0b1220", slate: "#475569", paper: "#f8f7f4", surface: "#ffffff", border: "#e5e7eb", accent: "#0ea5a4", accentInk: "#0b7a79" },
-  dark: { ink: "#e6e9ef", slate: "#94a3b8", paper: "#0b1220", surface: "#111a2c", border: "#1e293b", accent: "#2dd4bf", accentInk: "#2dd4bf" },
+  light: { ink: "#0f172a", slate: "#475569", paper: "#f7f8fb", surface: "#ffffff", border: "#e2e8f0", accent: "#0f766e", accent2: "#0369a1", accent3: "#4f46e5", accentInk: "#0f766e" },
+  dark: { ink: "#eef2f8", slate: "#9aa6ba", paper: "#070b14", surface: "#0d1424", border: "#1c2740", accent: "#2dd4bf", accent2: "#38bdf8", accent3: "#818cf8", accentInk: "#2dd4bf" },
 } as const;
 
 /** Brand mark geometry (a waveform in a rounded square), on a 32×32 grid. */

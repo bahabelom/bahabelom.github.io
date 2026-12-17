@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Sans_Ethiopic, Space_Grotesk } from "next/font/google";
 import { person } from "@/content/profile";
 import { site } from "@/lib/site";
 import { tokens } from "@/lib/tokens";
@@ -16,6 +16,15 @@ const sans = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+});
+
+// Ge'ez script for the Amharic/Tigrinya caption demo in the hero. Not preloaded: only that card uses it.
+const ethiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  weight: ["500"],
+  variable: "--font-ethiopic",
+  display: "swap",
+  preload: false,
 });
 
 const mono = JetBrains_Mono({
@@ -68,19 +77,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: tokens.light.paper },
-    { media: "(prefers-color-scheme: dark)", color: tokens.dark.paper },
-  ],
-  colorScheme: "light dark",
+  themeColor: tokens.dark.paper,
+  colorScheme: "dark light",
 };
 
-// Runs before first paint: marks JS as available and applies the saved or system theme (no flash).
-const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){d.classList.add('dark')}}catch(e){}})();`;
+// Runs before first paint: marks JS as available and applies a saved light-theme choice (dark is the default; the printable /resume is always light). No flash.
+const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');if(localStorage.getItem('theme')==='light'||location.pathname.indexOf('/resume')===0){d.classList.remove('dark')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${display.variable} ${sans.variable} ${mono.variable} ${ethiopic.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
