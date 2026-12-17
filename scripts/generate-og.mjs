@@ -8,20 +8,17 @@ import { writeFile } from "node:fs/promises";
 // Mirrors src/lib/tokens.ts (dark theme) and src/content/profile.ts.
 const t = { ink: "#eef2f8", slate: "#9aa6ba", paper: "#070b14", night: "#070b14" };
 const gradient = "linear-gradient(100deg, #2dd4bf 0%, #38bdf8 50%, #818cf8 100%)";
-const bars = [
-  { x: 5.5, h: 8 },
-  { x: 10.5, h: 14 },
-  { x: 15.5, h: 20 },
-  { x: 20.5, h: 12 },
-  { x: 25.5, h: 6 },
-];
 
 const mark = h(
   "svg",
   { width: 64, height: 64, viewBox: "0 0 32 32" },
   h("defs", null, h("linearGradient", { id: "g", x1: 0, y1: 0, x2: 1, y2: 1 }, h("stop", { offset: "0", stopColor: "#2dd4bf" }), h("stop", { offset: "0.55", stopColor: "#38bdf8" }), h("stop", { offset: "1", stopColor: "#818cf8" }))),
   h("rect", { width: 32, height: 32, rx: 8, fill: "url(#g)" }),
-  ...bars.map((b) => h("rect", { key: b.x, x: b.x - 1.5, y: 16 - b.h / 2, width: 3, height: b.h, rx: 1.5, fill: t.night })),
+  h("g", { fill: "none", stroke: t.night, strokeLinecap: "round" },
+    h("path", { d: "M9.5 6V18", strokeWidth: 3 }),
+    h("circle", { cx: 14.5, cy: 18, r: 5, strokeWidth: 3 }),
+    h("path", { d: "M20.6 12.4A7.5 7.5 0 0 1 20.6 23.6", strokeWidth: 2.25, opacity: 0.8 }),
+    h("path", { d: "M23.9 9.4A11.5 11.5 0 0 1 23.9 26.6", strokeWidth: 2.25, opacity: 0.45 })),
 );
 
 const tree = h(
@@ -50,7 +47,7 @@ const tree = h(
     "div",
     { style: { display: "flex", justifyContent: "space-between", fontSize: 24, color: t.slate } },
     h("span", null, "Addis Ababa, Ethiopia · Remote"),
-    h("span", null, "Leading development at Lesan AI"),
+    h("span", null, "Software Engineer at Lesan AI"),
   ),
 );
 

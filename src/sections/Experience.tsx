@@ -9,8 +9,8 @@ export function Experience() {
         id="experience"
         index="02"
         eyebrow="Experience"
-        title="Five years of shipping, from junior developer to team lead."
-        intro="I started as a junior web developer in Mekelle and now lead development teams on enterprise and AI products."
+        title="Five years of shipping production software."
+        intro="From public-service systems in Mekelle to enterprise SaaS and, now, speech and language AI."
       />
       <ol className="relative">
         {experience.map((role, i) => (

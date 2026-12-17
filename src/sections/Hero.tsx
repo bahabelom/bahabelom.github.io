@@ -56,7 +56,7 @@ export function Hero() {
           {hero.facts.map((fact) => (
             <div key={fact.label} className="flex flex-col-reverse justify-end gap-1 bg-paper/90 p-5 md:p-6">
               <dt className="text-step--1 text-slate">{fact.label}</dt>
-              <dd className="font-display text-step-3 font-semibold md:text-step-4">
+              <dd className="font-display text-step-2 font-semibold md:text-step-3">
                 <span className="text-gradient">{fact.value}</span>
               </dd>
             </div>

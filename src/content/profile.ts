@@ -20,7 +20,7 @@ export const person = {
     github: "https://github.com/bahabelom",
     linkedin: "https://linkedin.com/in/bahabelom",
   },
-  current: { company: "Lesan AI", label: "Leading development at Lesan AI" },
+  current: { company: "Lesan AI", label: "Software Engineer at Lesan AI" },
 } as const;
 
 export const hero = {
@@ -28,16 +28,16 @@ export const hero = {
     "I build production software for Ethiopia, from live speech recognition and captioning in Amharic and Tigrinya to the enterprise and public-service platforms that run organizations.",
   facts: [
     { value: "5 years", label: "building production systems" },
-    { value: "11+", label: "NestJS microservices shipped" },
-    { value: "2 teams", label: "led: development & backend" },
+    { value: "ASR · TTS · MT", label: "speech & language AI" },
+    { value: "Full-stack", label: "web, mobile & backend systems" },
     { value: "3", label: "working languages: Tigrinya, Amharic, English" },
   ],
 };
 
 export const about = {
   paragraphs: [
-    "I'm a software engineer and team lead based in Addis Ababa. At Lesan AI I lead the development team behind speech and language technology for Ethiopian languages, including live radio captioning for deaf and hard-of-hearing listeners.",
-    "Before that, I spent four years turning paper-based processes into working software: court case and appeals tracking for the Tigray Justice Bureau, HR and payroll for the Tigray Education Bureau, and fundraising for the Tigray Development Association. Most recently I led the backend team behind Selamnew Workspace, an HR and OKR SaaS platform.",
+    "I'm a software engineer based in Addis Ababa. At Lesan AI I work across the speech and language stack for Ethiopian languages: speech recognition (ASR), text-to-speech (TTS) and machine translation (MT), from model evaluation and datasets to the products people use, like live radio captioning for deaf and hard-of-hearing listeners.",
+    "Before that, I spent four years turning paper-based processes into working software: court case and appeals tracking for the Tigray Justice Bureau, HR and payroll for the Tigray Education Bureau, and fundraising for the Tigray Development Association. Most recently I built backend services for Selamnew Workspace, an HR and OKR SaaS platform.",
     "I care about software that works for the people it's built for, in their own language. Next, I want to go deeper into AI so more African communities can use technology without a language barrier.",
   ],
 };
@@ -64,10 +64,10 @@ export const experience: Role[] = [
     summary:
       "AI-powered speech and language platform for Amharic, Tigrinya and other Ethiopian and African languages.",
     highlights: [
-      "Lead the development team, planning engineering work with the AI/ML and product teams from design to release.",
+      "Work across the speech and language stack: automatic speech recognition (ASR), text-to-speech (TTS) and machine translation (MT) for Amharic, Tigrinya and other Ethiopian languages.",
       "Build live radio captioning that makes broadcasts accessible to deaf and hard-of-hearing listeners, combining real-time ASR with a live-streaming architecture.",
       "Run evaluations across ASR, TTS and machine translation models, comparing versions and reporting on quality to guide improvements. Prepare and validate speech and text datasets, including regional dialect variation.",
-      "Own platform features end to end: billing and payments, real-time streaming services, mobile apps, and call-centre and IVR tooling.",
+      "Own platform features end to end: billing and payments, real-time streaming services, mobile apps, and call-centre and IVR tooling, working with the AI/ML and product teams from design to release.",
     ],
     tags: ["ASR", "TTS", "Machine Translation", "Real-time Streaming", "Model Evaluation", "Mobile"],
   },
@@ -78,7 +78,7 @@ export const experience: Role[] = [
     location: "Addis Ababa",
     highlights: [
       "Led the backend team, coordinating design, development and delivery of the platform's backend services.",
-      "Designed, built and maintained 11+ NestJS microservices across multiple enterprise platforms, improving modularity and independent deployment.",
+      "Designed, built and maintained NestJS microservices across multiple enterprise platforms, improving modularity and independent deployment.",
       "Contributed to Selamnew Workspace, a SaaS platform for HR, OKR tracking, payroll, time and attendance, and performance management.",
       "Built supply chain, inventory and project management systems for enterprise clients, and optimized database queries to reduce API latency.",
     ],
@@ -115,16 +115,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "live-radio-captioning",
-    title: "Live Radio Captioning",
+    slug: "speech-language-ai",
+    title: "Speech & Language AI for Ethiopian Languages",
     org: "Lesan AI",
-    year: "2026",
+    year: "2025 – Present",
     visual: "waveform",
     problem:
-      "Deaf and hard-of-hearing people in Ethiopia can't follow live radio news and programmes, and few speech tools support Ethiopian languages.",
-    role: "Engineer on the real-time pipeline, and lead of the development team shipping it.",
-    stack: ["Real-time ASR", "Live streaming", "Ethiopian languages"],
-    outcome: "Broadcasts are transcribed as they air. A research paper on the system is in preparation.",
+      "Most speech and language tools don't support Amharic, Tigrinya and other Ethiopian languages, so their speakers are left out of voice, translation and accessibility technology.",
+    role: "Engineer across the stack: speech recognition (ASR), text-to-speech (TTS) and machine translation (MT), model evaluation and dataset preparation, plus the streaming, mobile, payments and IVR features around them.",
+    stack: ["ASR", "TTS", "Machine Translation", "Live Captioning", "Model Evaluation"],
+    outcome:
+      "Speech and language products for Ethiopian languages, including live radio captioning for deaf and hard-of-hearing listeners, with a research paper in preparation.",
   },
   {
     slug: "selamnew-workspace",
@@ -134,9 +135,9 @@ export const projects: Project[] = [
     visual: "services",
     problem:
       "Organizations needed one platform for HR, OKRs, payroll, time and attendance, and performance management.",
-    role: "Backend team lead. Designed and built core services for the platform and its sister products.",
+    role: "Designed and built core backend services for the platform and its sister products.",
     stack: ["NestJS", "PostgreSQL", "Docker", "Microservices"],
-    outcome: "11+ microservices that deploy independently, powering multiple enterprise platforms.",
+    outcome: "A set of independently deployable microservices powering multiple enterprise platforms.",
     link: { label: "selamnew.com", href: "https://selamnew.com" },
   },
   {
